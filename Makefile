@@ -2,9 +2,17 @@
 
 CC      = cc
 CXX     = c++
-CFLAGS  = -g -O3 -Wall -std=c++17 -Wno-psabi -pthread -MMD -MD -I/usr/local/include
+CFLAGS  = -g -O3 -Wall -std=c++17 -Wno-psabi -pthread -MMD
 LIBS    = -lpthread -lutil -lmosquitto
-LDFLAGS = -g -L/usr/local/lib
+LDFLAGS = -g
+
+ifeq ($(shell uname -s),Darwin)
+	HOMEBREW_PREFIX := $(shell brew --prefix 2>/dev/null)
+	ifneq ($(HOMEBREW_PREFIX),)
+		CPPFLAGS += -isystem $(HOMEBREW_PREFIX)/include
+		LDFLAGS  += -L$(HOMEBREW_PREFIX)/lib
+	endif
+endif
 
 SRCS = $(wildcard *.cpp)
 OBJS = $(SRCS:.cpp=.o)
@@ -16,7 +24,7 @@ MMDVM-Host:	GitVersion.h $(OBJS)
 		$(CXX) $(OBJS) $(LDFLAGS) $(LIBS) -o MMDVM-Host
 
 %.o: %.cpp
-		$(CXX) $(CFLAGS) -c -o $@ $<
+		$(CXX) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
 -include $(DEPS)
 
 .PHONY install:
