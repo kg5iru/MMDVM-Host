@@ -23,6 +23,8 @@
 #include "Utils.h"
 #include "Log.h"
 
+#if defined(USE_M17)
+
 #include <cstdio>
 #include <cassert>
 #include <cstring>
@@ -213,3 +215,5 @@ void CM17Network::sendPing()
 
 	m_socket.write(buffer, 4U, m_addr, m_addrLen);
 }
+
+#endif

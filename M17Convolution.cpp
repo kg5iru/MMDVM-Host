@@ -17,6 +17,9 @@
  */
 
 #include "M17Convolution.h"
+#include "Defines.h"
+
+#if defined(USE_M17)
 
 #include <cstdio>
 #include <cassert>
@@ -281,3 +284,5 @@ void CM17Convolution::encode(const unsigned char* in, unsigned char* out, unsign
 		k++;
 	}
 }
+
+#endif

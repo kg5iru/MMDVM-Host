@@ -17,6 +17,9 @@
  */
 
 #include "M17CRC.h"
+#include "Defines.h"
+
+#if defined(USE_M17)
 
 #include <cstdio>
 #include <cassert>
@@ -82,3 +85,5 @@ uint16_t CM17CRC::createCRC16(const unsigned char* in, unsigned int nBytes)
 
 	return crc;
 }
+
+#endif

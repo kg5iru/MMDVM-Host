@@ -19,6 +19,9 @@
 #include "Utils.h"
 #include "Sync.h"
 #include "Log.h"
+#include "Defines.h"
+
+#if defined(USE_M17)
 
 #include <cstdio>
 #include <cassert>
@@ -1005,3 +1008,5 @@ void CM17Control::enable(bool enabled)
 
 	m_enabled = enabled;
 }
+
+#endif

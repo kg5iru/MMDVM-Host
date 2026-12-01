@@ -18,6 +18,9 @@
 
 #include "M17Utils.h"
 #include "M17Defines.h"
+#include "Defines.h"
+
+#if defined(USE_M17)
 
 #include <cassert>
 #include <cstdint>
@@ -225,3 +228,5 @@ void CM17Utils::combineFragmentLICHFEC(unsigned int frag1, unsigned int frag2, u
 		WRITE_BIT1(data, offset, b);
 	}
 }
+
+#endif
