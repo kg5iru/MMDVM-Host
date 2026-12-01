@@ -20,6 +20,7 @@
 #include "M17Defines.h"
 #include "M17Utils.h"
 #include "Defines.h"
+#include "ListenOnly.h"
 #include "Utils.h"
 #include "Log.h"
 
@@ -78,6 +79,10 @@ bool CM17Network::open()
 
 bool CM17Network::write(const unsigned char* data)
 {
+	// Listen-only: nothing heard on RF goes to the network.
+	if (g_listenOnly)
+		return true;
+
 	if (m_addrLen == 0U)
 		return false;
 
