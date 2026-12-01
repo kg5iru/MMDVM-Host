@@ -2979,13 +2979,13 @@ bool CModem::setFrequency()
 // ModeOffsets (zeros too, so offsets from an earlier run are cleared): an
 // RX and a TX offset per mode, signed 16-bit little-endian, in
 // MODE_OFFSETS order. The firmware adds them to SET_FREQ's frequencies
-// while that mode is on. Its table has six entries; the sixth is always
-// sent as zero.
+// while that mode is on. Its table has six entries, the sixth M17's.
 bool CModem::setModeOffsets()
 {
 	assert(m_port != nullptr);
 
 	const unsigned int ENTRIES = 6U;
+	static_assert(MODE_OFFSETS <= ENTRIES, "MODE_OFFSETS outgrew the SET_OFFSETS table");
 	unsigned char buffer[3U + ENTRIES * 4U];
 	::memset(buffer, 0x00U, sizeof(buffer));
 
@@ -3024,9 +3024,9 @@ bool CModem::setModeOffsets()
 	if (resp != RESP_TYPE_MMDVM::OK || m_buffer[2U] == MMDVM_NAK)
 		return false;
 
-	LogInfo("Per-mode offsets sent: D-Star %d/%d, DMR %d/%d, YSF %d/%d, P25 %d/%d, NXDN %d/%d Hz (RX/TX)",
+	LogInfo("Per-mode offsets sent: D-Star %d/%d, DMR %d/%d, YSF %d/%d, P25 %d/%d, NXDN %d/%d, M17 %d/%d Hz (RX/TX)",
 		m_modeRXOffset[0U], m_modeTXOffset[0U], m_modeRXOffset[1U], m_modeTXOffset[1U], m_modeRXOffset[2U], m_modeTXOffset[2U],
-		m_modeRXOffset[3U], m_modeTXOffset[3U], m_modeRXOffset[4U], m_modeTXOffset[4U]);
+		m_modeRXOffset[3U], m_modeTXOffset[3U], m_modeRXOffset[4U], m_modeTXOffset[4U], m_modeRXOffset[5U], m_modeTXOffset[5U]);
 
 	return true;
 }

@@ -1,12 +1,13 @@
 {
 	"$defs": {
-		"mmdvm_mode": {"type": "string", "enum": ["lockout", "idle", "error", "D-Star", "DMR", "YSF", "P25", "NXDN", "POCSAG", "FM"]},
+		"mmdvm_mode": {"type": "string", "enum": ["lockout", "idle", "error", "D-Star", "DMR", "YSF", "P25", "NXDN", "M17", "POCSAG", "FM"]},
 		"dstar_callsign": {"type": "string", "maxLength": 8},
 		"dstar_extension": {"type": "string", "maxLength": 4},
 		"ysf_callsign": {"type": "string", "maxLength": 10},
 		"dmr_id": {"type": "integer", "minimum": 1, "maximum": 16777215},
 		"p25_id": {"type": "integer", "minimum": 1, "maximum": 65535},
 		"nxdn_id": {"type": "integer", "minimum": 1, "maximum": 65535},
+		"m17_callsign": {"type": "string", "maxLength": 9},
 		"pocsag_ric": {"type": "integer"},
 		"group": {"type": "string", "enum": ["yes", "no"]},
 		"mode": {"type": "string", "enum": ["voice", "data"]},
@@ -24,7 +25,7 @@
 		"ber": {"type": "number", "minimum": 0.0},
 		"rssi": {"type": "integer", "minimum": -200, "maximum": -10},
 		"timestamp": {"type": "string"},
-		"modem_mode": {"type": "string", "enum": ["D-Star", "DMR", "YSF", "P25", "NXDN", "FM", "POCSAG"]},
+		"modem_mode": {"type": "string", "enum": ["D-Star", "DMR", "YSF", "P25", "NXDN", "M17", "FM", "POCSAG"]},
 		"modem_connection": {"type": "string", "enum": ["uart", "udp", "i2c", "null"]}
 	},
 
@@ -156,6 +157,23 @@
 		"source": {"$ref": "#/$defs/source"},
 		"action": {"$ref": "#/$defs/action"},
 		"frames": {"type": "integer"},
+		"duration": {"$ref": "#/$defs/duration"},
+		"ber": {"$ref": "#/$defs/ber"},
+		"rssi": {
+			"min": {"$ref": "#/$defs/rssi"},
+			"max": {"$ref": "#/$defs/rssi"},
+			"ave": {"$ref": "#/$defs/rssi"}
+		},
+		"required": ["timestamp", "action"]
+	},
+
+	"M17": {
+		"type": "object",
+		"timestamp": {"$ref": "#/$defs/timestamp"},
+		"src_callsign": {"$ref": "#/$defs/m17_callsign"},
+		"dst_callsign": {"$ref": "#/$defs/m17_callsign"},
+		"source": {"$ref": "#/$defs/source"},
+		"action": {"$ref": "#/$defs/action"},
 		"duration": {"$ref": "#/$defs/duration"},
 		"ber": {"$ref": "#/$defs/ber"},
 		"rssi": {
