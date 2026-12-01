@@ -1890,6 +1890,9 @@ bool CModem::writeM17Data(const unsigned char* data, unsigned int length)
 	assert(data != nullptr);
 	assert(length > 0U);
 
+	if (m_txInhibit)
+		return true;
+
 	unsigned char buffer[130U];
 
 	buffer[0U] = MMDVM_FRAME_START;
@@ -3731,6 +3734,9 @@ void CModem::setTXInhibit(bool inhibit)
 		m_txYSFData.clear();
 		m_txP25Data.clear();
 		m_txNXDNData.clear();
+#if defined(USE_M17)
+		m_txM17Data.clear();
+#endif
 		m_txPOCSAGData.clear();
 		m_txFMData.clear();
 	}
